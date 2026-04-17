@@ -3,14 +3,13 @@ main = "src/index.ts"
 compatibility_date = "2025-04-01"
 compatibility_flags = ["nodejs_compat"]
 
-# Email Routing binding.
-# In the Cloudflare dashboard, create a catch-all route on z-skills.com
-# that "Sends to a Worker" -> `ingest-worker`. The binding below is what
-# allows this Worker to receive ForwardableEmailMessage events and
-# (optionally) forward to another address.
-[[email]]
-name = "EMAIL"
-# destination_addresses = ["ops@example.com"]  # optional forward target
+# Receiving inbound mail does NOT require a binding — the `email()` handler
+# is invoked whenever a Cloudflare Email Routing rule targets this Worker.
+# Configure the route (catch-all *@z-skills.com -> ingest-worker) in the
+# Cloudflare dashboard under Email -> Email Routing -> Routes.
+#
+# A `[[send_email]]` binding would only be needed for OUTBOUND mail (v1 is
+# recv-only, so we skip it).
 
 # Placeholders for M2+ (kept commented until bindings are provisioned):
 # [[d1_databases]]

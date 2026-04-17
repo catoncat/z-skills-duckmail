@@ -1,9 +1,8 @@
 import PostalMime from "postal-mime";
 
 export interface Env {
-  // Email binding (configured in wrangler.toml via [[email]])
-  EMAIL: SendEmail;
-  // M2+ bindings (add when provisioned):
+  // No bindings in M1. Receiving is driven by the `email()` handler alone,
+  // wired up via Cloudflare Email Routing (dashboard). M2+ bindings:
   // DB: D1Database;
   // RAW: R2Bucket;
   // REALTIME: DurableObjectNamespace;
