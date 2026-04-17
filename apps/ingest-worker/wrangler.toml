@@ -1,0 +1,33 @@
+name = "ingest-worker"
+main = "src/index.ts"
+compatibility_date = "2025-04-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Email Routing binding.
+# In the Cloudflare dashboard, create a catch-all route on z-skills.com
+# that "Sends to a Worker" -> `ingest-worker`. The binding below is what
+# allows this Worker to receive ForwardableEmailMessage events and
+# (optionally) forward to another address.
+[[email]]
+name = "EMAIL"
+# destination_addresses = ["ops@example.com"]  # optional forward target
+
+# Placeholders for M2+ (kept commented until bindings are provisioned):
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "z_skills_mail"
+# database_id   = "<fill-in-from-dashboard>"
+#
+# [[r2_buckets]]
+# binding = "RAW"
+# bucket_name = "z-skills-mail-raw"
+#
+# [[durable_objects.bindings]]
+# name = "REALTIME"
+# class_name = "RealtimeHub"
+#
+# [vars]
+# ALLOWED_DOMAIN = "z-skills.com"
+
+[observability]
+enabled = true

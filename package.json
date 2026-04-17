@@ -1,0 +1,21 @@
+{
+  "name": "z-skills-duckmail",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Self-hosted temporary email service on Cloudflare (z-skills.com) — DuckMail frontend + custom backend.",
+  "packageManager": "pnpm@9.12.0",
+  "scripts": {
+    "dev:ingest": "pnpm --filter @z-skills/ingest-worker dev",
+    "deploy:ingest": "pnpm --filter @z-skills/ingest-worker deploy",
+    "tail:ingest": "pnpm --filter @z-skills/ingest-worker tail",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "build": "pnpm -r --if-present build"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "wrangler": "^3.90.0"
+  }
+}
